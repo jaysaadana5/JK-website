@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JK Growth Labs — Technical Content & DevRel Agency for Developer Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=General+Sans:wght@400;500;600;700&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'General Sans';
+      src: url('https://fonts.googleapis.com/css2?family=General+Sans:wght@400;500;600;700&display=swap');
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #FCFCFA;
+      --bg-alt: #F5F4F0;
+      --bg-dark: #111113;
+      --card: #FFFFFF;
+      --text: #111113;
+      --text-mid: #3A3A42;
+      --text-muted: #6E6E7A;
+      --accent: #4F46E5;
+      --accent-light: #EEF2FF;
+      --accent-border: rgba(79,70,229,0.2);
+      --green: #059669;
+      --green-light: #ECFDF5;
+      --orange: #EA580C;
+      --orange-light: #FFF7ED;
+      --border: #E8E8E4;
+      --border-light: #F0F0EC;
+      --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+      --shadow-md: 0 8px 30px rgba(0,0,0,0.07);
+      --shadow-lg: 0 20px 50px rgba(0,0,0,0.1);
+      --r: 14px;
+      --r-lg: 20px;
+      --font: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Cabinet Grotesk', 'General Sans', sans-serif;
+      --max-w: 1200px;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    ::selection { background: var(--accent); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(252,252,250,0.8);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border-light);
+      transition: 0.3s;
+    }
+    .nav.scrolled { box-shadow: var(--shadow-sm); }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav__logo { font-family: var(--font-display); font-weight: 900; font-size: 1.3rem; letter-spacing: -0.04em; }
+    .nav__logo em { font-style: normal; color: var(--accent); }
+    .nav__links { display: flex; align-items: center; gap: 2rem; }
+    .nav__links a { font-size: 0.88rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
+    .nav__links a:hover { color: var(--text); }
+    .nav__cta {
+      background: var(--accent); color: #fff;
+      padding: 0.55rem 1.35rem; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 600;
+      transition: 0.2s;
+    }
+    .nav__cta:hover { opacity: 0.9; transform: translateY(-1px); }
+    .hamburger { display: none; background: none; padding: 4px; }
+    .hamburger span { display: block; width: 20px; height: 2px; background: var(--text); margin: 4px 0; border-radius: 1px; transition: 0.3s; }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 10rem 0 5rem;
+      text-align: center;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(79,70,229,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero__badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-light); border: 1px solid var(--accent-border);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero__badge::before {
+      content: ''; width: 7px; height: 7px; background: var(--accent);
+      border-radius: 50%; animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6.5vw, 5.2rem);
+      font-weight: 900; line-height: 1.04;
+      letter-spacing: -0.04em;
+      max-width: 900px; margin: 0 auto;
+      animation: fadeUp 0.6s 0.05s ease both;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(135deg, var(--accent), #7C3AED, #EC4899);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero__sub {
+      font-size: 1.2rem; color: var(--text-muted);
+      max-width: 620px; margin: 1.75rem auto 0;
+      line-height: 1.7;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero__actions {
+      display: flex; gap: 12px; justify-content: center;
+      margin-top: 2.5rem;
+      animation: fadeUp 0.6s 0.15s ease both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 14px 28px; border-radius: 10px;
+      font-weight: 600; font-size: 0.95rem;
+      transition: 0.25s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--accent { background: var(--accent); color: #fff; }
+    .btn--accent:hover { box-shadow: 0 8px 24px rgba(79,70,229,0.3); }
+    .btn--outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn--outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn--white { background: #fff; color: var(--text); }
+    .btn--white:hover { box-shadow: var(--shadow-md); }
+
+    /* Hero metrics row */
+    .hero__metrics {
+      display: flex; justify-content: center; gap: 3rem;
+      margin-top: 4rem; padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero__metric { text-align: center; }
+    .hero__metric strong {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 900; color: var(--accent);
+      display: block;
+    }
+    .hero__metric span { font-size: 0.82rem; color: var(--text-muted); font-weight: 500; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .marquee-section__label {
+      text-align: center;
+      font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.15em;
+      color: var(--text-muted); margin-bottom: 1.5rem;
+    }
+    .marquee {
+      display: flex; gap: 3rem;
+      animation: scroll 25s linear infinite;
+      width: max-content;
+    }
+    .marquee:hover { animation-play-state: paused; }
+    .marquee__item {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.05rem;
+      color: var(--text); opacity: 0.35;
+      white-space: nowrap;
+      transition: opacity 0.3s;
+    }
+    .marquee__item:hover { opacity: 0.7; }
+    .marquee__dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); opacity: 0.4;
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION ─── */
+    .section { padding: 6rem 0; }
+    .section--alt { background: var(--bg-alt); }
+    .section--dark { background: var(--bg-dark); color: #fff; }
+    .section--dark .text-muted { color: rgba(255,255,255,0.5); }
+    .sh { max-width: 640px; margin-bottom: 3.5rem; }
+    .sh--center { text-align: center; margin-inline: auto; }
+    .sh__label {
+      font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--accent); margin-bottom: 0.75rem;
+    }
+    .sh__title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.8vw, 2.8rem);
+      font-weight: 900; letter-spacing: -0.03em; line-height: 1.1;
+    }
+    .sh__desc {
+      font-size: 1.05rem; color: var(--text-muted);
+      margin-top: 1rem; line-height: 1.7;
+    }
+    .section--dark .sh__label { color: rgba(255,255,255,0.4); }
+    .section--dark .sh__desc { color: rgba(255,255,255,0.5); }
+
+    /* ─── SERVICES GRID ─── */
+    .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .svc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 2rem;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .svc::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), #7C3AED);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .svc:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--accent-border); }
+    .svc:hover::before { opacity: 1; }
+    .svc__icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1.25rem;
+    }
+    .svc__icon--indigo { background: var(--accent-light); }
+    .svc__icon--green { background: var(--green-light); }
+    .svc__icon--orange { background: var(--orange-light); }
+    .svc h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .svc p { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.6; }
+    .svc__pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
+    .pill {
+      font-size: 0.68rem; font-weight: 600; padding: 4px 10px;
+      border-radius: 6px; background: var(--bg-alt); color: var(--text-mid);
+    }
+
+    /* ─── PROOF BANNER ─── */
+    .proof {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 16px;
+    }
+    .proof__card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 2rem;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .proof__card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .proof__num {
+      font-family: var(--font-display);
+      font-size: 2.5rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1;
+    }
+    .proof__label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem; font-weight: 500; }
+    .proof__sub { font-size: 0.72rem; color: var(--green); font-weight: 600; margin-top: 0.25rem; }
+
+    /* ─── HOW IT WORKS ─── */
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .step-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--r-lg); padding: 2rem;
+      transition: 0.3s;
+    }
+    .step-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-3px); }
+    .step-card__num {
+      font-family: var(--font-display);
+      font-size: 3rem; font-weight: 900; line-height: 1;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .step-card h4 { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; margin-top: 1rem; }
+    .step-card p { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 0.5rem; line-height: 1.6; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .testi {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 2rem;
+      transition: 0.3s; display: flex; flex-direction: column;
+    }
+    .testi:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .testi__quote {
+      font-size: 0.92rem; color: var(--text-mid); line-height: 1.7;
+      flex: 1;
+    }
+    .testi__quote::before { content: '"'; font-family: var(--font-display); font-size: 2rem; color: var(--accent); line-height: 0; vertical-align: -0.3em; margin-right: 2px; }
+    .testi__author { display: flex; align-items: center; gap: 10px; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-light); }
+    .testi__avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #7C3AED);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.75rem; color: #fff;
+    }
+    .testi__name { font-weight: 600; font-size: 0.85rem; }
+    .testi__role { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ─── EMBEDDED TEAM SECTION ─── */
+    .embedded {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .embedded__features { display: flex; flex-direction: column; gap: 1.25rem; }
+    .ef {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 1.25rem; border-radius: var(--r);
+      border: 1px solid transparent;
+      transition: 0.3s;
+    }
+    .ef:hover { background: var(--bg-alt); border-color: var(--border); }
+    .ef__icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent-light); border-radius: 10px;
+      font-size: 1.1rem;
+    }
+    .ef h4 { font-family: var(--font-display); font-weight: 800; font-size: 0.95rem; letter-spacing: -0.01em; }
+    .ef p { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; line-height: 1.55; }
+
+    .embedded__visual {
+      background: linear-gradient(145deg, #EEF2FF, #F0FDF4, #FFF7ED);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 2.5rem;
+    }
+    .embedded__visual blockquote {
+      font-size: 1.3rem; font-weight: 600; line-height: 1.45;
+      color: var(--text);
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+    .embedded__visual blockquote em { color: var(--accent); font-style: normal; }
+    .embedded__visual cite {
+      display: block; font-style: normal; margin-top: 1.25rem;
+      font-size: 0.85rem; color: var(--text-muted); font-family: var(--font);
+    }
+
+    /* ─── CTA ─── */
+    .cta {
+      text-align: center;
+      background: var(--bg-dark); color: #fff;
+      border-radius: var(--r-lg);
+      padding: 5rem 3rem;
+      position: relative; overflow: hidden;
+    }
+    .cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 30% 40%, rgba(79,70,229,0.25), transparent 50%),
+        radial-gradient(circle at 70% 60%, rgba(124,58,237,0.15), transparent 50%);
+    }
+    .cta > * { position: relative; z-index: 1; }
+    .cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900; letter-spacing: -0.03em;
+    }
+    .cta p { color: rgba(255,255,255,0.55); font-size: 1.05rem; margin-top: 1rem; max-width: 480px; margin-inline: auto; }
+    .cta .btn { margin-top: 2rem; }
+    .cta__sub { margin-top: 1rem; font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+    /* ─── FOOTER ─── */
+    .footer { border-top: 1px solid var(--border); padding: 4rem 0 2rem; }
+    .footer__grid { display: grid; grid-template-columns: 2.5fr 1fr 1fr 1fr; gap: 3rem; }
+    .footer__brand { font-family: var(--font-display); font-weight: 900; font-size: 1.2rem; }
+    .footer__brand em { font-style: normal; color: var(--accent); }
+    .footer__desc { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.6rem; max-width: 280px; line-height: 1.6; }
+    .footer h4 { font-family: var(--font-display); font-weight: 800; font-size: 0.82rem; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-mid); }
+    .footer ul { list-style: none; }
+    .footer li { margin-bottom: 0.4rem; }
+    .footer li a { font-size: 0.85rem; color: var(--text-muted); transition: color 0.2s; }
+    .footer li a:hover { color: var(--accent); }
+    .footer__bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 3rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--text-muted);
+    }
+    .footer__socials { display: flex; gap: 8px; }
+    .footer__socials a {
+      width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+      border-radius: 8px; border: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--text-muted); transition: 0.2s;
+    }
+    .footer__socials a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+    /* ─── REVEAL ─── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.vis { opacity: 1; transform: translateY(0); }
+
+    /* ─── MOBILE ─── */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 99;
+      background: rgba(252,252,250,0.97); backdrop-filter: blur(20px);
+      flex-direction: column; align-items: center; justify-content: center; gap: 1.75rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--text); }
+    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-menu__x { position: absolute; top: 1.25rem; right: 1.5rem; background: none; border: none; font-size: 1.8rem; color: var(--text); }
+
+    @media (max-width: 1024px) {
+      .svc-grid, .testi-grid { grid-template-columns: 1fr 1fr; }
+      .steps, .proof { grid-template-columns: 1fr 1fr; }
+      .embedded { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+      .hero__metrics { gap: 2rem; flex-wrap: wrap; }
+    }
+    @media (max-width: 640px) {
+      .nav__links { display: none; }
+      .hamburger { display: block; }
+      .svc-grid, .steps, .proof, .testi-grid { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr; }
+      .hero__metrics { gap: 1.5rem; }
+      .cta { padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav class="nav" id="nav">
+    <div class="wrap nav__inner">
+      <a href="#" class="nav__logo">JK Growth<em>Labs</em></a>
+      <div class="nav__links">
+        <a href="#services">Services</a>
+        <a href="#proof">Results</a>
+        <a href="#how">Process</a>
+        <a href="#team">Why Us</a>
+        <a href="#testimonials">Clients</a>
+        <a href="#cta" class="nav__cta">Book a Call →</a>
+      </div>
+      <button class="hamburger" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mob">
+    <button class="mobile-menu__x" id="mobX">&times;</button>
+    <a href="#services" onclick="closeMob()">Services</a>
+    <a href="#proof" onclick="closeMob()">Results</a>
+    <a href="#how" onclick="closeMob()">Process</a>
+    <a href="#team" onclick="closeMob()">Why Us</a>
+    <a href="#testimonials" onclick="closeMob()">Clients</a>
+    <a href="#cta" onclick="closeMob()">Book a Call</a>
+  </div>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__badge">End-to-end DevRel programs from content to community</div>
+      <h1>Technical Content & DevRel for <span class="grad">Developer Products</span></h1>
+      <p class="hero__sub">We help devtool and SaaS companies grow developer communities and boost adoption through high-impact technical writing, DevRel strategy, and community management that actually scales.</p>
+      <div class="hero__actions">
+        <a href="#cta" class="btn btn--accent">Book a Strategy Call →</a>
+        <a href="#services" class="btn btn--outline">See Our Services</a>
+      </div>
+      <div class="hero__metrics">
+        <div class="hero__metric"><strong>35+</strong><span>Clients Served</span></div>
+        <div class="hero__metric"><strong>1M+</strong><span>Content Views</span></div>
+        <div class="hero__metric"><strong>70%+</strong><span>Repeat Clients</span></div>
+        <div class="hero__metric"><strong>50%</strong><span>Less Than Other Agencies</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MARQUEE ─── -->
+  <div class="marquee-section">
+    <div class="marquee-section__label">From seed-stage startups to enterprise — trusted by</div>
+    <div style="overflow: hidden;">
+      <div class="marquee" id="marquee">
+        <span class="marquee__item"><span class="marquee__dot"></span>Endless Domains</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Drizz</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Daytona</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Steadwing</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Rocket.new</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Permit.io</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>CopilotKit</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Entelligence AI</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Tensorlake</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Quira</span>
+        <!-- duplicate for seamless loop -->
+        <span class="marquee__item"><span class="marquee__dot"></span>Endless Domains</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Drizz</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Daytona</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Steadwing</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Rocket.new</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Permit.io</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>CopilotKit</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Entelligence AI</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Tensorlake</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Quira</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SERVICES ─── -->
+  <section class="section section--alt" id="services">
+    <div class="wrap">
+      <div class="sh sh--center reveal">
+        <div class="sh__label">What We Do</div>
+        <h2 class="sh__title">Full-stack developer growth — strategy to execution</h2>
+        <p class="sh__desc">AI, ML, DevOps, Python, Cloud, WebDev, API integrations — our team brings deep technical expertise across the stack.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc reveal">
+          <div class="svc__icon svc__icon--indigo">🎯</div>
+          <h3>Developer Advocacy</h3>
+          <p>End-to-end DevRel programs — conference strategy, hackathons, live coding sessions, and 1:1 evangelism that turns users into champions.</p>
+          <div class="svc__pills"><span class="pill">Conferences</span><span class="pill">Hackathons</span><span class="pill">DevRel</span></div>
+        </div>
+        <div class="svc reveal">
+          <div class="svc__icon svc__icon--green">👥</div>
+          <h3>Community Management</h3>
+          <p>Design, launch, and operate thriving developer communities on Discord, Telegram, Farcaster, and GitHub with engagement loops and moderation systems.</p>
+          <div class="svc__pills"><span class="pill">Discord</span><span class="pill">Telegram</span><span class="pill">Ambassadors</span></div>
+        </div>
+        <div class="svc reveal">
+          <div class="svc__icon svc__icon--orange">✍️</div>
+          <h3>Technical Writing</h3>
+          <p>SEO-optimized long-form guides, API docs, tutorials, and comparison content that ranks on Google and converts developers into product users.</p>
+          <div class="svc__pills"><span class="pill">Blog Content</span><span class="pill">Docs</span><span class="pill">SEO</span></div>
+        </div>
+        <div class="svc reveal">
+          <div class="svc__icon svc__icon--indigo">📊</div>
+          <h3>Growth Marketing</h3>
+          <p>Data-driven GTM for devtools — content calendars, social media audits, KPI frameworks, Reddit/Farcaster strategy, and conversion optimization.</p>
+          <div class="svc__pills"><span class="pill">GTM</span><span class="pill">Social</span><span class="pill">Analytics</span></div>
+        </div>
+        <div class="svc reveal">
+          <div class="svc__icon svc__icon--green">🌐</div>
+          <h3>Open Source Programs</h3>
+          <p>Launch and scale contribution programs — onboarding pipelines, contributor guides, and seasonal programs like SWoC with 10,000+ participants.</p>
+          <div class="svc__pills"><span class="pill">OSS</span><span class="pill">Contributors</span><span class="pill">GitHub</span></div>
+        </div>
+        <div class="svc reveal">
+          <div class="svc__icon svc__icon--orange">🎙️</div>
+          <h3>Content & Brand</h3>
+          <p>Podcast production, founder branding, infographic design, and content strategy that builds credibility in Web3, AI, and open source ecosystems.</p>
+          <div class="svc__pills"><span class="pill">Podcasting</span><span class="pill">Brand</span><span class="pill">Web3</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SOCIAL PROOF ─── -->
+  <section class="section" id="proof">
+    <div class="wrap">
+      <div class="sh sh--center reveal">
+        <div class="sh__label">Proven Results</div>
+        <h2 class="sh__title">Premium developer content at 50% less cost</h2>
+        <p class="sh__desc">From seed-stage to NASDAQ-listed enterprises — we've scaled developer adoption for 35+ companies.</p>
+      </div>
+      <div class="proof reveal">
+        <div class="proof__card">
+          <div class="proof__num" data-target="10000" data-suffix="+">0</div>
+          <div class="proof__label">OSS Contributors Activated</div>
+          <div class="proof__sub">via SWoC program</div>
+        </div>
+        <div class="proof__card">
+          <div class="proof__num" data-target="1" data-suffix="M+" data-raw="1">0</div>
+          <div class="proof__label">Content Views Generated</div>
+          <div class="proof__sub">across all clients</div>
+        </div>
+        <div class="proof__card">
+          <div class="proof__num" data-target="35" data-suffix="+">0</div>
+          <div class="proof__label">Companies Served</div>
+          <div class="proof__sub">seed to enterprise</div>
+        </div>
+        <div class="proof__card">
+          <div class="proof__num" data-target="70" data-suffix="%+">0</div>
+          <div class="proof__label">Clients Come Back</div>
+          <div class="proof__sub">repeat engagement</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS (DARK) ─── -->
+  <section class="section section--dark" id="how">
+    <div class="wrap">
+      <div class="sh sh--center reveal">
+        <div class="sh__label">How It Works</div>
+        <h2 class="sh__title" style="color:#fff">From audit to execution in 4 steps</h2>
+        <p class="sh__desc" style="color:rgba(255,255,255,0.5)">We operate as an embedded team — fast iterations, minimal oversight required. Your success is our priority.</p>
+      </div>
+      <div class="steps">
+        <div class="step-card reveal">
+          <div class="step-card__num">01</div>
+          <h4>Deep Audit</h4>
+          <p>We dissect your developer touchpoints — community, content, social, docs — and map every gap and opportunity.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-card__num">02</div>
+          <h4>Strategy Build</h4>
+          <p>Custom growth playbook with channel strategy, content calendar, KPIs, and a 90-day execution roadmap.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-card__num">03</div>
+          <h4>Execute & Ship</h4>
+          <p>We write the content, manage the communities, run the programs. Hands-on execution, not advisory decks.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-card__num">04</div>
+          <h4>Measure & Scale</h4>
+          <p>Monthly reporting with engagement metrics, content analytics, and growth experiments to double down on what works.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EMBEDDED TEAM / WHY US ─── -->
+  <section class="section" id="team">
+    <div class="wrap">
+      <div class="sh reveal">
+        <div class="sh__label">Why JK Growth Labs</div>
+        <h2 class="sh__title">We're an embedded team — not an outside vendor</h2>
+        <p class="sh__desc">We're a team of writers, engineers, and DevRels who care about clarity, craft, and developer outcomes.</p>
+      </div>
+      <div class="embedded">
+        <div class="embedded__features">
+          <div class="ef reveal">
+            <div class="ef__icon">⚡</div>
+            <div>
+              <h4>Practitioner-First</h4>
+              <p>We've built communities from 0 to 10K+, shipped 150+ technical articles, and run DevRel programs across AI, Web3, and cloud.</p>
+            </div>
+          </div>
+          <div class="ef reveal">
+            <div class="ef__icon">🔌</div>
+            <div>
+              <h4>Embedded Model</h4>
+              <p>We plug into your Slack, join standups, and operate as your team — fast iterations, no overhead, minimal oversight required.</p>
+            </div>
+          </div>
+          <div class="ef reveal">
+            <div class="ef__icon">🧠</div>
+            <div>
+              <h4>Deep Technical Stack</h4>
+              <p>AI, ML, DevOps, Python, Cloud, WebDev, API integrations — your devs won't spot the difference from an in-house engineer.</p>
+            </div>
+          </div>
+          <div class="ef reveal">
+            <div class="ef__icon">📈</div>
+            <div>
+              <h4>Metrics-Driven</h4>
+              <p>Every initiative is tied to measurable outcomes — traffic, adoption, engagement, contributor growth — reported monthly with full transparency.</p>
+            </div>
+          </div>
+          <div class="ef reveal">
+            <div class="ef__icon">💰</div>
+            <div>
+              <h4>50% Less Cost</h4>
+              <p>Premium quality at half the cost of traditional technical agencies. No bloated retainers, no surprise invoices.</p>
+            </div>
+          </div>
+        </div>
+        <div class="embedded__visual reveal">
+          <blockquote>"JK Growth Labs turned our ideas into clear, engaging content — helping us connect with our developer community and <em>strengthen our identity</em>. A key collaboration for our growth."</blockquote>
+          <cite>— Head of Community, Series A DevTool Startup</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─── -->
+  <section class="section section--alt" id="testimonials">
+    <div class="wrap">
+      <div class="sh sh--center reveal">
+        <div class="sh__label">Client Love</div>
+        <h2 class="sh__title">Trusted by fast-moving dev teams</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi reveal">
+          <p class="testi__quote">Their technical content strategy drove an 85% increase in organic traffic within 3 months. Every article was deeply researched, SEO-optimized, and actually useful to developers.</p>
+          <div class="testi__author">
+            <div class="testi__avatar">AK</div>
+            <div><div class="testi__name">Arun K.</div><div class="testi__role">Head of Marketing, Vision AI Platform</div></div>
+          </div>
+        </div>
+        <div class="testi reveal">
+          <p class="testi__quote">They took our open source contributor program from a whiteboard idea to 10,000+ active contributors across multiple seasons. The execution quality is unmatched.</p>
+          <div class="testi__author">
+            <div class="testi__avatar">RP</div>
+            <div><div class="testi__name">Rohan P.</div><div class="testi__role">Founder, Open Source Collective</div></div>
+          </div>
+        </div>
+        <div class="testi reveal">
+          <p class="testi__quote">They understood Web3 community dynamics from day one. Our Discord and Farcaster engagement tripled, and the ambassador program they built now runs itself.</p>
+          <div class="testi__author">
+            <div class="testi__avatar">MS</div>
+            <div><div class="testi__name">Maya S.</div><div class="testi__role">Community Lead, Web3 Protocol</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <section class="section" id="cta">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div class="sh__label" style="color:rgba(255,255,255,0.4)">Ready to scale developer adoption?</div>
+        <h2>Let's build your developer growth engine</h2>
+        <p>Book a free 30-minute strategy call. We'll audit your developer presence and show you the playbook — no strings attached.</p>
+        <a href="mailto:hello@jkgrowthlabs.com" class="btn btn--white">Book a Strategy Call →</a>
+        <div class="cta__sub">No commitment · Free audit · Response within 24 hours</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">JK Growth<em>Labs</em></div>
+          <p class="footer__desc">A developer-first content and DevRel agency helping devtool companies grow through technical writing, community management, and growth strategy.</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Developer Advocacy</a></li>
+            <li><a href="#services">Community Management</a></li>
+            <li><a href="#services">Technical Writing</a></li>
+            <li><a href="#services">Growth Marketing</a></li>
+            <li><a href="#services">Open Source Programs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#how">Our Process</a></li>
+            <li><a href="#team">Why Us</a></li>
+            <li><a href="#proof">Results</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#cta">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">Farcaster</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 JK Growth Labs. All rights reserved.</span>
+        <div class="footer__socials">
+          <a href="#" aria-label="X">𝕏</a>
+          <a href="#" aria-label="Farcaster">⌘</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="GitHub">⌥</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+
+    // Mobile
+    document.getElementById('menuBtn').onclick = () => document.getElementById('mob').classList.add('open');
+    document.getElementById('mobX').onclick = closeMob;
+    function closeMob() { document.getElementById('mob').classList.remove('open'); }
+
+    // Scroll reveal
+    const obs = new IntersectionObserver((es) => {
+      es.forEach((e, i) => {
+        if (e.isIntersecting) { setTimeout(() => e.target.classList.add('vis'), i * 50); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Counter animation
+    function animateNum(el, target, suffix, dur = 1800) {
+      let s = 0;
+      const step = (t) => {
+        if (!s) s = t;
+        const p = Math.min((t - s) / dur, 1);
+        const v = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+        el.textContent = v.toLocaleString() + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    const numObs = new IntersectionObserver((es) => {
+      es.forEach(e => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const raw = el.dataset.raw ? parseInt(el.dataset.raw) : parseInt(el.dataset.target);
+          animateNum(el, raw, el.dataset.suffix || '');
+          numObs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.proof__num').forEach(el => numObs.observe(el));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
